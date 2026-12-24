@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MALERGUE Gabriel · Portfolio</title>
+<style>
+  :root {
+    --fond: #f6f3ee;
+    --carte: #ffffff;
+    --texte: #1d2430;
+    --discret: #5d6675;
+    --accent: #c2502e;
+    --bordure: #e3ddd3;
+    --police-titre: Georgia, "Times New Roman", serif;
+    --police-texte: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #14171d;
+      --carte: #1c2029;
+      --texte: #eceef2;
+      --discret: #a3abb9;
+      --accent: #ef8160;
+      --bordure: #2c323e;
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--fond); color: var(--texte); font-family: var(--police-texte); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: var(--police-titre); line-height: 1.2; }
+  .conteneur { width: min(960px, 100% - 40px); margin: 0 auto; }
+
+  /* Navigation */
+  header { position: sticky; top: 0; background: var(--fond); border-bottom: 1px solid var(--bordure); z-index: 10; }
+  nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; }
+  .logo { font-family: var(--police-titre); font-weight: bold; font-size: 1.2rem; }
+  nav ul { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; }
+  nav ul a:hover { color: var(--accent); }
+
+  /* Sections */
+  section { padding: 72px 0; scroll-margin-top: 60px; }
+  section + section { border-top: 1px solid var(--bordure); }
+  h2 { font-size: 2rem; margin-bottom: 28px; }
+
+  /* Accueil */
+  .accueil { display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: space-between; gap: 40px; }
+  .accueil-texte { flex: 1 1 320px; }
+  .accueil h1 { font-size: clamp(2.4rem, 7vw, 4rem); margin-bottom: 12px; }
+  .metier { color: var(--accent); font-size: 1.3rem; margin-bottom: 16px; }
+  .photo {
+    width: 220px; height: 220px; border-radius: 50%;
+    background: var(--carte); border: 4px solid var(--accent);
+    display: grid; place-items: center; color: var(--discret);
+    overflow: hidden;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .bouton {
+    display: inline-block; margin-top: 24px; padding: 12px 26px;
+    background: var(--accent); color: var(--fond);
+    border-radius: 8px; font-weight: 600;
+  }
+  .bouton:hover { opacity: .88; }
+
+  /* Compétences */
+  .etiquettes { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; }
+  .etiquettes li { background: var(--carte); border: 1px solid var(--bordure); border-radius: 999px; padding: 8px 18px; }
+
+  /* Cartes (parcours et projets) */
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .carte { background: var(--carte); border: 1px solid var(--bordure); border-radius: 12px; padding: 24px; }
+  .carte h3 { margin-bottom: 8px; }
+  .date { color: var(--accent); font-size: .9rem; font-weight: 600; }
+  .carte p { color: var(--discret); }
+
+  /* Contact et pied de page */
+  .contact li { list-style: none; margin-bottom: 10px; }
+  .contact a { color: var(--accent); }
+  .contact a:hover { text-decoration: underline; }
+  footer { border-top: 1px solid var(--bordure); padding: 24px 0; text-align: center; color: var(--discret); font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="conteneur">
+    <a href="#accueil" class="logo">Gabriel MALERGUE</a>
+    <ul>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="conteneur">
+
+  <!-- ===== ACCUEIL ===== -->
+  <section id="accueil" class="accueil">
+    <div class="accueil-texte">
+      <h1>Bonjour, je suis Gabriel Malergue</h1>
+      <p class="metier">Étudiant en M1 Sciences Sociales</p>
+      <p>Étudiant en 1ère année du master Sciences Sociales de l'EHESS et l'ENS. Parcours quantifier en sciences sociales (QESS)</p>
+      <a href="#contact" class="bouton">Me contacter</a>
+    </div>
+    <div class="photo">
+      <img src="https://cdn.discordapp.com/attachments/897035833264177152/1585773479515656322/1737443679945.png?ex=6b2ee223&is=6b2d90a3&hm=5798b38da9ea190ea38fef16d1e5f25da07858c08f69e95407fa07eafcf1c2d4&">
+    </div>
+  </section>
+
+  <section id="apropos">
+    <h2>À propos</h2>
+    <p>Après une licence de sociologie je me suis dirigé vers un master en sociologie quantitative à l'École des Hautes Études en Sciences Sociales (EHESS) et l'École normale supérieure (ENS)
+       dans l'objectif de faire de la recherche en sciences sociales. Pour mon mémoire, je m'intéresse aux inégalités d'accès en santé en me focalisant sur la pratique du don de sang, de plasma et de plaquette.</p>
+  </section>
+
+  <section id="parcours">
+    <h2>Parcours</h2>
+    <div class="grille">
+      <article class="carte">
+        <span class="date">2026 - 2028</span>
+        <h3>M1 Siences Sociales</h3>
+        <p>Master de sociologie quantitative à l'EHESs-ENS. Au cours de se master, je travaille sur les inégalités d'accés en santé sous le prisme du don. L'objectif de cette recherche est de comprendre qui sont les donneur.e.s (de sang, de plasma, de plaquette) en fonction de variables socio-démographiques et géographique.</p>
+      </article>
+      <article class="carte">
+        <span class="date">2023 – 2026</span>
+        <h3>Licence de sociologie</h3>
+        <p>Licence de sociologie à Limoges. Mes travaux de recherches s'intéressé aux nouvelles recrue de l'armée de Terre, traité de manière qualitative, en m'intéressant à la sociologie du langage utilisé pour désigner leur engagement.</p>
+    </div>
+  </section>
+
+  <!-- ===== PROJETS ===== -->
+  <section id="projets">
+    <h2>Projets</h2>
+    <div class="grille">
+      <article class="carte">
+        <h3>Mémoire d'entrainement</h3>
+        <p>Mémoire réalisé sur l'enquête Condition de Travail et Risques Psycho-sociaux (CT-RSP). Sujet: L'impact de la qualifiation de l'emploi sur les conditions de travail des salariés.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <ul class="contact">
+      <li>E-mail : <a href="mailto:gabriel.malergue@ens.psl.eu">gabriel.malergue@ens.psl.eu</a></li>
+      <li>LinkedIn : <a href="https://www.linkedin.com/in/gabriel-malergue-0966432a7/"> Mon profil</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="annee"></span> Gabriel MALERGUE
+</footer>
+
+<script>
+  document.getElementById("annee").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
