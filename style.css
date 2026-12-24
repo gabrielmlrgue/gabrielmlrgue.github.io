@@ -1,0 +1,124 @@
+/* ===== COULEURS ET POLICES (modifiez ici) ===== */
+:root {
+  color-scheme: light;
+  --fond: #f4f6f8;
+  --surface: #ffffff;
+  --texte: #33415c;
+  --titre: #1b3358;
+  --discret: #64748b;
+  --accent: #2f5d8c;
+  --accent-clair: #eaf1f8;
+  --bordure: #dde3ea;
+  --police-titre: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  line-height: 1.7;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--police-titre); color: var(--titre); line-height: 1.25; }
+
+/* ===== Mise en page ===== */
+.page {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 32px;
+  width: min(1080px, 100% - 32px);
+  margin: 40px auto;
+  align-items: start;
+}
+
+.profil, main {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+}
+
+/* ===== Profil ===== */
+.profil {
+  position: sticky;
+  top: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  border-top: 4px solid var(--accent);
+}
+
+.photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--accent-clair);
+  color: var(--accent);
+  font: 2.5rem var(--police-titre);
+}
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+h1 { font-size: 1.7rem; font-weight: 600; }
+h1 span { display: block; text-transform: uppercase; letter-spacing: .06em; }
+.titre { margin-top: 10px; }
+.ecole { color: var(--discret); font-size: .9rem; }
+
+nav { display: flex; flex-direction: column; margin-top: 24px; border-top: 1px solid var(--bordure); padding-top: 16px; }
+nav a { padding: 7px 0; border-radius: 4px; }
+nav a:hover { background: var(--accent-clair); text-decoration: none; }
+
+/* ===== Contenu ===== */
+main { padding: 8px 48px 24px; }
+section { padding: 36px 0; border-bottom: 1px solid var(--bordure); scroll-margin-top: 16px; }
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+h3 { font-size: 1.2rem; }
+p + p { margin-top: 12px; }
+.intro { font-size: 1.15rem; color: var(--titre); }
+
+.etape { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; }
+.etape + .etape { margin-top: 32px; }
+.periode { color: var(--discret); font-size: .9rem; font-weight: 600; }
+.etape .lieu, .projet .lieu { margin: 4px 0 10px; color: var(--discret); font-size: .95rem; }
+
+.projet { padding: 20px 24px; border-left: 3px solid var(--accent); background: var(--fond); }
+
+.contact { list-style: none; }
+.contact li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; padding: 6px 0; overflow-wrap: anywhere; }
+.contact span { color: var(--discret); }
+
+footer { padding-top: 20px; text-align: center; color: var(--discret); font-size: .85rem; }
+
+/* ===== Mobile ===== */
+@media (max-width: 760px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 16px auto; }
+  .profil { position: static; }
+  nav { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  main { padding: 0 22px 20px; }
+  .etape, .contact li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+/* ===== Impression ===== */
+@media print {
+  body { background: white; }
+  .page { display: block; margin: 0; }
+  .profil { position: static; }
+  nav { display: none; }
+}
